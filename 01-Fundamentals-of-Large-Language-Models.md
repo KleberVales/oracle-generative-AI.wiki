@@ -617,5 +617,101 @@ A paper called **"Cramming"** explores how much can be achieved under **extreme 
 
 
 # Decoding
+
+## Overview
+Decoding is the process by which **Large Language Models (LLMs)** generate text from probability distributions over vocabulary words.  
+It determines **how words are selected** during generation and **shapes the final text output**.
+
+---
+
+## 🔄 How Decoding Works
+
+1. **Step-by-Step Generation**  
+   - LLMs generate text **one word (token) at a time**.  
+   - Each step produces a **probability distribution** over all vocabulary words.  
+   - The chosen word is **appended to the input**, and the process repeats.  
+   - The model stops when it selects the **EOS (End Of Sequence)** token.
+
+2. **Key Idea**  
+   - Text generation is **iterative and sequential**, not simultaneous.  
+   - Models don’t produce full sentences at once — each word depends on the previous context.
+
+---
+
+## 🧩 Decoding Strategies
+
+### 1. **Greedy Decoding**
+- Selects the **highest probability** word at each step.  
+- Deterministic — always produces the same output for the same input.  
+- Example:  
+
+```yaml
+
+Input: I wrote to the zoo to send me a pet. They sent me a—
+Output: I wrote to the zoo to send me a pet. They sent me a dog.
+
+```
+
+- Produces **safe and factual outputs**, but can be repetitive or lack creativity.
+
+---
+
+### 2. **Sampling-Based Decoding (Non-Deterministic)**
+- Instead of always picking the most likely word, **randomly samples** from the probability distribution.  
+- Introduces **diversity and creativity** in the generated text.  
+- Example output:  
+
+```yaml
+
+I wrote to the zoo to send me a pet. They sent me a small red panda.
+
+```
+
+
+---
+
+## 🌡️ Temperature Parameter
+
+The **temperature** controls the randomness of sampling-based decoding.
+
+| Temperature | Effect | Behavior |
+|--------------|---------|-----------|
+| ↓ Low | Peaks the distribution around high-probability words | Output becomes more deterministic (closer to greedy decoding) |
+| ↑ High | Flattens the distribution (more even probabilities) | Output becomes more diverse and creative |
+
+**Key Point:**  
+- Temperature changes the *spread* of probabilities, **not the ranking**.  
+- The most likely word remains the most likely, but less likely words get higher weight as temperature increases.
+
+---
+
+## 🧮 Common Decoding Methods
+
+| Method | Description | Use Case |
+|--------|--------------|----------|
+| **Greedy Decoding** | Always pick the word with the highest probability. | Factual, deterministic responses. |
+| **Nucleus Sampling (Top-p)** | Samples only from a subset of words that make up the top portion *p* of total probability mass. | Balanced creativity and coherence. |
+| **Beam Search** | Generates multiple sequences simultaneously and prunes low-probability ones. | Produces high-probability, well-formed sequences (used in translation, summarization). |
+
+---
+
+## 💡 Summary
+
+- **Decoding = Turning probabilities into words.**
+- **Greedy Decoding** is simple and reliable but can lack diversity.  
+- **Sampling** introduces randomness for creative tasks.  
+- **Temperature** controls output diversity.  
+- **Advanced methods** like **Nucleus Sampling** and **Beam Search** optimize between creativity and coherence.
+
+---
+
+## 🧭 Next Lesson
+➡️ **Hallucination in LLMs** — understanding how and why models produce false or fabricated information.
+
+
+
+
+
+
 # Hallucination
 # LLM Applications
