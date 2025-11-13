@@ -1,6 +1,6 @@
 # 🧠 Introduction to Large Language Models (LLMs)
 
-## Overview
+## 1. Overview
 
 This module introduces **Large Language Models (LLMs)** and their core concepts.  
 It provides a **technical yet accessible** explanation of what LLMs are, how they work, and the main mechanisms behind them.
@@ -10,7 +10,7 @@ It provides a **technical yet accessible** explanation of what LLMs are, how the
 
 ---
 
-## 📝 What Is a Language Model?
+## 2. 📝 What Is a Language Model?
 
 A **language model** is a **probabilistic model of text**.
 
@@ -27,7 +27,7 @@ A language model:
 
 ---
 
-## 🔡 What Makes a Model “Large”?
+## 3. 🔡 What Makes a Model “Large”?
 
 LLMs (Large Language Models) are not fundamentally different from regular language models — they just have **more parameters**.
 
@@ -39,7 +39,7 @@ In practice, “large” typically refers to models capable of **complex text ge
 
 ---
 
-## ⚙️ What Can LLMs Do?
+## 4. ⚙️ What Can LLMs Do?
 
 When given a sequence of words (a **prefix**), an LLM:
 - Computes a **distribution over the next possible words**.
@@ -55,7 +55,7 @@ These are the guiding questions for this module.
 
 ---
 
-## 🧩 Core Technical Areas
+## 5. 🧩 Core Technical Areas
 
 This learning module is organized around **three main technical areas** of LLMs:
 
@@ -75,7 +75,7 @@ This learning module is organized around **three main technical areas** of LLMs:
 
 ---
 
-## 🚀 Extensions and Research Directions
+## 6. 🚀 Extensions and Research Directions
 
 After these three topics, the module explores **extensions** and **ongoing research** in both:
 - **Academic research**, and  
@@ -88,7 +88,7 @@ These extensions include:
 
 ---
 
-## 🧭 Summary
+## 7. 🧭 Summary
 
 | Topic | Description |
 |--------|--------------|
