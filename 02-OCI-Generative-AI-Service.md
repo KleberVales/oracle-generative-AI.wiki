@@ -159,14 +159,14 @@ Dedicated AI Clusters are **GPU-based compute environments** used for **fine-tun
 
 ### 📚 Study Questions
 
-1. What are the three main characteristics of the OCI Generative AI Service?  
-2. How does OCI’s **single API** simplify model integration?  
-3. What is the difference between **Command-R** and **Command-R+**?  
-4. Explain **semantic search** and how it differs from **lexical search**.  
-5. What are embeddings and why are they important?  
-6. What is **T-Few fine-tuning**, and how does it differ from vanilla fine-tuning?  
-7. What are the benefits of **dedicated AI clusters**?  
-8. How does the OCI Generative AI Service ensure **data isolation and security**?  
+* What are the three main characteristics of the OCI Generative AI Service?  
+* How does OCI’s **single API** simplify model integration?  
+* What is the difference between **Command-R** and **Command-R+**?  
+* Explain **semantic search** and how it differs from **lexical search**.  
+* What are embeddings and why are they important?  
+* What is **T-Few fine-tuning**, and how does it differ from vanilla fine-tuning?  
+* What are the benefits of **dedicated AI clusters**?  
+* How does the OCI Generative AI Service ensure **data isolation and security**?  
 
 ---
 
