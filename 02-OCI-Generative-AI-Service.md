@@ -147,7 +147,7 @@ Dedicated AI Clusters are **GPU-based compute environments** used for **fine-tun
 
 ---
 
-## 🧠 Key Takeaways
+## 8. 🧠 Key Takeaways
 
 - **OCI Generative AI Service** simplifies building generative AI applications.  
 - Provides **pre-trained**, **fine-tuned**, and **customizable models** via a **serverless and secure infrastructure**.  
