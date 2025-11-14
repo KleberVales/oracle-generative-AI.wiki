@@ -154,8 +154,14 @@ OCI Generative AI integrates deeply with:
 - **SDKs and REST APIs** for custom application development
 
 These integrations make it easier to build robust, context-aware, and scalable AI applications using Oracle's ecosystem.
+
 # Retrieval Augmented Generation
+
 # Process Documents
+
 # Embed and Store Documents
+
 # Retrieval and Generation
+
 # Conversational RAG
+
