@@ -1013,6 +1013,159 @@ This results in a robust system that:
 
 # Fine Tuning and Inference in OCI Generative AI
 
+## Study Notes (Lesson Summary)
+
+### 1. What Fine-Tuning and Inference Mean
+
+#### Fine-Tuning
+- **Fine-tuning** = Taking a pre-trained foundational model and providing additional training using your own custom dataset
+- You adjust the model so it learns:
+  - Your specific domain
+  - Your style
+  - Your tasks
+
+#### Inference
+- **Traditional ML:** Inference = using a trained model to make predictions
+- **LLMs:** Inference = model receives new text input → generates text output based on what it learned during pre-training + fine-tuning
+
+### 2. Fine-Tuning Workflow in OCI Generative AI
+
+#### Before the workflow:
+**Definition — Custom Model**
+- A custom model is a fine-tuned version of a pre-trained foundational model using your dataset
+
+#### Workflow Steps
+1. **Create a dedicated AI cluster**
+   - Cluster type: Fine-tuning cluster
+2. **Gather training data**
+   - Typically annotated (input/output pairs)
+   - This step and step 1 can be swapped
+3. **Start the fine-tuning process**
+   - Provide dataset + configurations
+4. **Obtain the fine-tuned model**
+   - The output is your custom model
+   - This will later be shown in the OCI Console demo
+
+### 3. Inference Workflow in OCI Generative AI
+
+#### Definition — Model Endpoint
+A Model Endpoint is a specific interface on the dedicated AI cluster that:
+- Receives user requests
+- Returns the generated text responses
+
+#### Workflow Steps
+1. **Create a dedicated AI cluster**
+   - Cluster type: Hosting cluster
+2. **Create the model endpoint**
+   - Connects the cluster to applications
+3. **Serve traffic / production load**
+   - Endpoint receives input and returns model output
+
+### 4. Dedicated AI Clusters in OCI
+
+Dedicated AI clusters offer:
+- **Single-tenant GPU deployment**
+- GPUs exclusively run your models
+- **Consistent throughput**
+- Easier to determine cluster size and cost
+- Used for both training (fine-tuning) and inference
+
+#### Cluster types:
+- **Fine-tuning cluster**
+  - Used for training foundational models with your data
+- **Hosting cluster**
+  - Used to host custom model endpoints for inference
+
+### 5. Fine-Tuning Techniques in OCI Generative AI
+
+OCI supports two techniques:
+
+#### 5.1 Vanilla Fine-Tuning
+- Updates all or most model weights
+- Requires:
+  - Longer training time
+  - Higher cost
+  - More GPU resources
+
+#### 5.2 T-Few Fine-Tuning (Recommended)
+- **T-Few** = Few-Shot Parameter Efficient Fine-Tuning (PEFT)
+
+**What T-Few Does:**
+- Updates only a tiny fraction of the model's weights
+- Inserts small additional layers
+- These layers contain **~0.01%** of the baseline model size
+- Only these new layers are updated during training
+
+**Advantages:**
+- Much faster training
+- Much cheaper
+- Significantly less GPU usage
+- Good performance with a small training dataset
+- Still retains original model knowledge
+
+### 6. How T-Few Fine-Tuning Works (Simplified)
+
+**Start with:**
+- Base model weights
+- Annotated dataset (input/output pairs)
+
+**Process:**
+1. Generate a supplementary set of fine-tuned weights
+   - Very small (0.01% of base model)
+2. Apply these weights to specific T-Few transformer layers
+   - Instead of updating all layers
+3. Model learns the new task while retaining its general knowledge
+
+**Result:** A fast, low-cost fine-tuning solution.
+
+### 7. Reducing Inference Cost with T-Few
+
+**Inference** = expensive because GPU must load model weights.
+
+OCI reduces cost using:
+
+#### Multi-tenancy on Hosting Clusters
+- One hosting cluster can serve:
+  - 1 base model endpoint
+  - N custom (fine-tuned) model endpoints
+- All can serve requests concurrently
+- They share GPU resources
+
+#### Why this is cheaper
+- Fine-tuned models differ minimally from the base model
+- Only a small set of weights is different
+- The shared (common) weights are loaded once into GPU memory
+- Each fine-tuned variation loads only the tiny additional weights
+
+#### GPU Memory Optimization
+- **Traditional GPU constraints:** switching models is expensive
+- **In OCI:**
+  - Base model is loaded once
+  - Custom models reuse most weights
+  - Only T-Few delta parameters are swapped
+- **Result:** minimal overhead, efficient memory usage
+
+#### Endpoints
+- Can be deactivated to stop serving requests
+- Can be reactivated later with no full reload cost
+
+### 8. Summary of the Lesson
+
+- **Fine-tuning** = adjusting a foundational model using your dataset
+- **Inference** = generating output from a trained model
+- **OCI uses dedicated AI clusters** for consistent performance
+- **Two cluster types:** fine-tuning and hosting
+- **OCI supports Vanilla and T-Few fine-tuning**
+- **T-Few is:**
+  - Faster
+  - Cheaper
+  - More efficient
+  - Ideal for most enterprise tasks
+- **OCI reduces inference cost through:**
+  - Multi-tenancy
+  - Parameter sharing
+  - Minimal GPU switching overhead
+
 # Dedicated AI Cluster Sizing and Pricing 
 
 # Fine-tuning configuration
