@@ -333,6 +333,209 @@ Used to **reduce repetition** and make responses more **natural**.
 
 
 # Demo Chat Models
+
+## 📘 Overview
+This demo shows how to explore and use **chat models** within the **OCI Generative AI Service** using the Oracle Cloud Console. It includes navigating the console, interacting with models, modifying parameters, and using chat models for multiple use cases such as **chat**, **data extraction**, **text generation**, and **text classification**.
+
+---
+
+## 🖥️ Accessing the Generative AI Service in OCI
+
+1. Log in to Oracle Cloud Console.  
+2. Select the region (example: *Germany Central – Frankfurt*).  
+3. Open the **Navigation Menu (burger icon)**.  
+4. Go to **Analytics & AI → Generative AI**.  
+5. On the landing page, you will see:
+   - Playground  
+   - Chat Models  
+   - Dedicated AI Clusters  
+
+To explore chat models, click **Chat**.
+
+---
+
+## 🤖 Chat Models Available in the Console
+
+Once inside the playground, you can select from:
+
+- **Cohere Command-R-Plus**
+- **Cohere Command-R-16K**
+- **Meta Llama 3.1 models**  
+  - 405B parameters  
+  - 70B parameters  
+
+Each model includes a **“View more details”** option showing capabilities, token limits, and performance notes.
+
+---
+
+## 💬 Use Case 1: Chat Interaction
+
+You can start chatting directly with the selected model.
+
+### Example Prompt:
+
+```yaml
+
+I’m an instructor with Oracle Cloud. Can you generate an outline for a course on OCI Generative AI Service?
+
+```
+
+
+### Notes:
+- The model returns a full course outline.
+- If the **maximum output tokens** is reached (e.g., 600 tokens), the response will stop early.
+- You can continue the conversation with incremental prompts, e.g.:
+
+```yaml
+
+Expand on number two above.
+
+```
+
+
+This demonstrates standard chat capabilities, contextual understanding, and iterative refinement.
+
+---
+
+## 🎛️ Modifying Parameters (Temperature, Preamble, etc.)
+
+The playground allows you to change model behavior:
+
+### 🔥 **Temperature**
+- `0` → deterministic (same output every time)  
+- `1` → creative, varied, random  
+By running the **same prompt** in two windows with different temperatures, you will see completely different outputs.
+
+### 🏴‍☠️ **Preamble Override**
+You can override the system instructions.
+
+Example:
+
+```yaml
+
+Answer in a pirate tone.
+
+```
+
+
+After submitting, all responses will follow the pirate style.
+
+### 🎚️ Other Modifiable Parameters
+- **Top P**
+- **Top K**
+- **Frequency penalty**
+- **Presence penalty**
+
+Together, these adjust **randomness**, **style**, and **repetition control**.
+
+---
+
+## 📄 Use Case 2: Data Extraction
+
+You can use chat models to extract structured information from text.
+
+### Example Prompt:
+
+```yaml
+
+Extract the entities mentioned in the text below.
+
+```
+
+
+Input:  
+A paragraph from Wikipedia about NVIDIA.
+
+Output:  
+The model returns a list of **entities**, **themes**, and **keywords**.
+
+### Practical Use:
+- Summarizing large documents  
+- Entity recognition for analytics  
+- Preprocessing for downstream tasks  
+
+---
+
+## ✍️ Use Case 3: Text Generation
+
+You can generate creative or structured text, such as:
+
+- Poems  
+- Summaries  
+- Articles  
+- Marketing copy  
+- Technical explanations  
+
+Example:
+
+```yaml
+
+Write a short poem about the Cohere Embed model, focusing on the Embed V3 launch, in the style of Rudyard Kipling.
+
+```
+
+
+Results change depending on **temperature**, **preamble**, and **top-k/p** settings.
+
+---
+
+## 🏷️ Use Case 4: Text Classification
+
+Models can classify text according to categories such as **sentiment**, **topic**, or **intent**.
+
+### Example:
+Training samples:
+
+```yaml
+
+"I can't stand waiting in long lines at the grocery store." → Negative
+"Learning a new language has been challenging but rewarding." → ?
+
+```
+
+
+The model analyzes the statement and determines:
+- Challenges exist, but  
+- Overall outcome is **positive**  
+
+Output: **Positive Sentiment**
+
+This demonstrates **aspect-based sentiment analysis**.
+
+---
+
+## 🧩 Summary of Demonstrated Chat Model Capabilities
+
+| Capability | Description |
+|------------|-------------|
+| **Chat Interaction** | Natural conversations, context retention, iterative prompts |
+| **Parameter Tuning** | Adjust creativity, style, tone, randomness |
+| **Data Extraction** | Extract entities, themes, keywords from text |
+| **Text Generation** | Poems, outlines, explanations, creative writing |
+| **Text Classification** | Sentiment, topic, intent analysis |
+| **Preamble Overrides** | Customize assistant behavior (e.g., “pirate tone”) |
+| **High Token Limits (per model)** | Allows large document processing and long conversations |
+
+---
+
+## ✅ Key Takeaways
+
+- OCI Generative AI provides a **powerful playground** to experiment with chat models.
+- You can **modify parameters** to influence output quality and behavior.
+- Chat models support real-world tasks such as:
+  - Conversational chat
+  - Information extraction
+  - Text generation
+  - Sentiment and category classification
+- Command-R-Plus is ideal for tasks needing **long context windows** and **high output accuracy**.
+- Llama 3.1 models provide **enterprise-grade performance** with massive parameter sizes.
+
+
+
+
+
+
+
 # Demo Generative AI Inference API
 # Demo Config setup for Generative AI Inference API
 # Embedding Models
