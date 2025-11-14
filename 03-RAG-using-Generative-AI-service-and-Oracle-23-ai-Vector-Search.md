@@ -396,5 +396,151 @@ vector_store = OracleVS.from_documents(
 
 # Retrieval and Generation
 
+## 📖 Introduction
+After ingestion and embedding, the next step in the RAG pipeline is **retrieval**.  
+This phase ensures that relevant chunks are fetched from the database to provide context for the LLM when answering user queries.
+
+---
+
+## 🔍 Retrieval Process
+1. **User Query Encoding**
+   - The query is encoded using the **same embedding model** used for chunks.
+   - This ensures consistency when comparing query embeddings with stored embeddings.
+
+2. **Vector Search**
+   - The encoded query is compared against stored chunk embeddings.
+   - Returns the most relevant chunks to provide additional context.
+   - Typically limited to **Top K results** (e.g., 3) to keep context short and relevant.
+
+---
+
+## 📐 Similarity Measures
+Vector search uses similarity measures to compare embeddings:
+
+- **Dot Product**
+  - Measures magnitude and angle between vectors.
+  - Considers both **magnitude** (semantic richness) and **direction** (similarity).
+- **Cosine Similarity**
+  - Considers only the **angle** between vectors.
+  - Ignores magnitude, focusing purely on semantic closeness.
+
+### NLP Context
+- Larger magnitude → semantically richer content.  
+- Smaller angle → higher similarity.
+
+---
+
+## 📑 Indexing for Efficient Retrieval
+- As the number of chunks grows, searching becomes computationally expensive.
+- **Indexes** act like a table of contents for embeddings, enabling fast similarity searches.
+- Techniques include:
+  - **Clustering**
+  - **Partitioning**
+  - **Neighbor Graphs**
+
+### Common Index Types
+- **HNSW (Hierarchical Navigable Small-World Graph)**
+  - In-memory neighbor graph index.
+  - Efficient for approximate similarity search.
+- **IVF (Inverted File Flat)**
+  - Partition-based index.
+  - Narrows search area by grouping embeddings into clusters.
+
+---
+
+## 🛠️ Example Workflow: Retrieval Code
+
+### Steps
+1. **Import Classes**
+   - `RetrievalQA`, `ChatOCIGenAI`, `OracleVS`.
+2. **Create Vector Store**
+   - Use `OracleVS` class.
+   - Pass embedding model, DB connection, table name, distance strategy.
+3. **Create Retriever**
+   - Search type: `similarity`.
+   - Search kwargs: `k=3` (returns top 3 results).
+4. **Create LLM**
+   - Use `ChatOCIGenAI`.
+   - Parameters: `model_id`, `service_endpoint`, `compartment_id`, `auth`.
+5. **Create Chain**
+   - Use `RetrievalQA` class.
+   - Pass LLM and retriever.
+   - Set `return_source_documents=True` to include source chunks.
+6. **Invoke Chain**
+   - Pass user query.
+   - Get response with relevant context.
+
+## Pseudocode
+
+python
+
+### Step 1: Import Classes
+
+```py
+
+from oracle_genai import RetrievalQA, ChatOCIGenAI, OracleVS
+
+```
+
+### Step 2: Create Vector Store
+
+```py
+
+vector_store = OracleVS(
+    embedding_model=embedding_model,
+    connection=db_conn,
+    table_name="embeddings_table",
+    distance_strategy="cosine"
+)
+
+```
+
+### Step 3: Create Retriever
+
+```py
+
+retriever = vector_store.as_retriever(
+    search_type="similarity",
+    search_kwargs={"k": 3}
+)
+
+```
+
+### Step 4: Create LLM
+
+```py
+
+llm = ChatOCIGenAI(
+    model_id="chat-model",
+    endpoint="service-endpoint",
+    compartment_id="compartment-id",
+    auth="auth-type"
+)
+
+```
+
+### Step 5: Create Chain
+
+```py
+
+qa_chain = RetrievalQA.from_chain_type(
+    llm=llm,
+    retriever=retriever,
+    return_source_documents=True
+)
+
+```
+
+### Step 6: Invoke Chain
+
+```py
+
+response = qa_chain.run("What is Retrieval Augmented Generation?")
+print(response)
+
+```
+
+
+
 # Conversational RAG
 
