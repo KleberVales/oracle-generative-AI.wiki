@@ -112,6 +112,58 @@ CREATE FUNCTION retrieval_func_ai(
 
 ```
 
+### 6.4 Embedding Model Consistency
+
+- Embedding model used for queries MUST match the model used to generate database vector embeddings
+
+- Example: Cohere embed multilingual v3 must be consistent
+
+### 6.5 Return Field Alignment
+
+- Function must return: DOCID, body, score
+
+- Use aliases if field names differ from table structure
+
+## 7. Agent Creation Workflow
+
+### 7.1 Knowledge Base Creation
+
+**For Object Storage:**
+
+- Provide name, compartment information
+- Choose data store type
+- Enable hybrid search (lexical + semantic)
+- Specify data source (bucket with text/PDF files)
+- Start ingestion job immediately or manually later
+
+**For Oracle 23ai:**
+
+- Provide name, compartment information
+- Choose "Oracle AI vector search" data store type
+- Set up database connection
+- Provide vector search function
+- Create knowledge base
+
+## 7.2 Agent Configuration
+
+- Provide agent information and welcome message
+- Add RAG generation instructions (optional)
+- Select knowledge base (Object Storage or Oracle 23ai)
+- Configure endpoints for external communication
+
+## 7.3 Endpoint and Session Management
+
+- **Agent Endpoint:** Specific access point for external system communication
+- **Session:** Interactive conversation maintaining context
+- **Trace:** Tracks chat history (user prompts + agent responses)
+- **Citation:** Sources of information used in responses
+- **Content Moderation:** ilters harmful content from prompts/responses
+
+
+
+
+
+
 
 
 
