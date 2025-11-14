@@ -861,6 +861,156 @@ A: Each car has 4 wheels, so 3×4 = 12. The answer is 12.
 
 # Customize LLMs with your data
 
+## 1. Should You Train an LLM From Scratch?
+
+Training an LLM from scratch with your own data is **not recommended**, for three major reasons:
+
+### 1.1 Extremely High Cost
+- Training a 10B parameter model costs around **$1M**
+- Requires massive datasets (e.g., LLaMA-2 trained on 2 trillion tokens ≈ 1 billion legal briefs)
+
+### 1.2 Need for Huge Labeled/Annotated Datasets
+- Annotation requires categorized, tagged, and high-quality data
+- Very time-consuming and expensive
+
+### 1.3 Requires Deep Expertise
+- Must understand model performance, hardware failures, monitoring, and limitations
+- Pre-training is extremely complex
+
+## 2. Three Ways to Customize LLMs
+
+Instead of training from scratch, there are three practical techniques to customize LLMs with your data:
+
+### 2.1 In-Context Learning (ICL) / Few-Shot Prompting
+
+**What it is:**
+- You include examples within the prompt to teach the model how to perform a task
+
+**Examples:**
+- Translation examples
+- Demonstrations of classification
+- Input/output pairs for style or formatting
+
+**Limitations:**
+- Context window length (many models: ~4k tokens)
+- Latency increases because prompts become longer
+- Does not modify the model — only conditions it temporarily
+
+### 2.2 Fine-Tuning
+
+**What it is:**
+- Optimizing a pre-trained model on a smaller, domain-specific dataset
+
+**When to Use:**
+- The pre-trained LLM performs poorly on your task
+- You need the model to learn something new
+- Your prompt is too long and hits the context window limit
+- You need a specific formatting, tone, or style consistently
+
+**Advantages:**
+- Improves task performance significantly
+- More efficient (fewer tokens needed)
+- No latency impact during inference
+- Model adapts to domain-specific language and style
+
+**Disadvantages:**
+- Requires a labeled dataset
+- Time-consuming and labor-intensive
+- More complex and costly than prompt engineering
+
+### 2.3 Retrieval Augmented Generation (RAG)
+
+**What it is:**
+- Connecting the LLM to an external knowledge base (DB, wiki, vector store) so it can use private or frequently updated data
+
+**What "grounded responses" means:**
+- Output is supported by retrieved documents
+- Reduces hallucination
+- Ensures answers reflect the latest enterprise data
+
+**Example Use Case:**
+- **User:** "Can I return the dress I purchased?"
+- **The chatbot:**
+  - Retrieves the return policy
+  - Retrieves purchase details
+  - Determines if the item was on sale
+
+**Advantages:**
+- Always uses latest data
+- No fine-tuning required
+- Reduces hallucinations by grounding responses
+
+**Disadvantages:**
+- More complex architecture
+- Requires compatible data sources
+- Requires embedding + vector retrieval pipeline
+
+## 3. Comparing the Three Techniques
+
+| Technique | When to Use | Advantages | Disadvantages |
+|-----------|-------------|------------|---------------|
+| **Few-Shot Prompting** | Model already understands the topic | Simple, zero cost | Adds latency; limited by context window |
+| **Fine-Tuning** | Model fails at task; need new skills or style | High performance, efficient, no latency impact | Requires labeled data; labor intensive |
+| **RAG** | Data changes often; need enterprise grounding | Latest data, no fine-tuning, reduces hallucination | Complex setup; requires data sources + vector DB |
+
+## 4. How to Choose Which Technique to Use
+
+Think in terms of two axes:
+
+- **Horizontal Axis — Context Optimization**
+  - Does the model need external knowledge?
+  - If yes → **RAG**
+
+- **Vertical Axis — LLM Optimization**
+  - Does the model need to behave differently or learn new tasks?
+  - If yes → **Fine-Tuning**
+
+### Start Simple
+The recommended process:
+
+1. **Start with prompt engineering**
+   - Create baseline evaluation
+   - Add few-shot examples
+   - Improve performance
+
+2. **Add simple retriever (RAG)**
+   - Give model access to enterprise data
+
+3. **If formatting/tone is not ideal → Fine-tune**
+   - Optimize retrieval if needed
+
+**Most real applications combine all three techniques.**
+
+## 5. Typical Customization Journey
+
+1. Start with a prompt
+2. Build an evaluation framework
+3. Add few-shot examples
+4. Implement RAG to include enterprise data
+5. Fine-tune for style, tone, or structured output
+6. Optimize RAG + fine-tuning iteratively
+
+This results in a robust system that:
+- Uses enterprise data
+- Follows preferred style
+- Reduces hallucinations
+- Performs consistently
+
+## 6. Summary
+
+- Training LLMs from scratch is **expensive and complex**
+- Use three practical methods to customize models:
+  1. Few-shot prompting
+  2. Fine-tuning
+  3. RAG
+
+- Each technique solves different problems:
+  - **Prompting** → simple teaching
+  - **Fine-tuning** → model learns new behavior
+  - **RAG** → model accesses private or updated data
+
+- **In real systems, all techniques are often used together**
+
 # Fine Tuning and Inference in OCI Generative AI
 
 # Dedicated AI Cluster Sizing and Pricing 
