@@ -144,14 +144,14 @@ CREATE FUNCTION retrieval_func_ai(
 - Provide vector search function
 - Create knowledge base
 
-## 7.2 Agent Configuration
+### 7.2 Agent Configuration
 
 - Provide agent information and welcome message
 - Add RAG generation instructions (optional)
 - Select knowledge base (Object Storage or Oracle 23ai)
 - Configure endpoints for external communication
 
-## 7.3 Endpoint and Session Management
+### 7.3 Endpoint and Session Management
 
 - **Agent Endpoint:** Specific access point for external system communication
 - **Session:** Interactive conversation maintaining context
@@ -159,8 +159,23 @@ CREATE FUNCTION retrieval_func_ai(
 - **Citation:** Sources of information used in responses
 - **Content Moderation:** ilters harmful content from prompts/responses
 
+## 8. Additional Features
 
+### 8.1 Trace Functionality
 
+- Displays chat conversation history
+- Monitors interactions and decision-making processes
+- Ensures transparency in agent operations
+
+### 8.2 Citation System
+
+- Provides source details for each response:
+   - Title
+   - External path
+   - Document ID
+   - Page numbers
+
+- Enhances trust and accountability
 
 
 
