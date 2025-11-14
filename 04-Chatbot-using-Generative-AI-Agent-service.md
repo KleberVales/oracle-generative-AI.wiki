@@ -177,7 +177,26 @@ CREATE FUNCTION retrieval_func_ai(
 
 - Enhances trust and accountability
 
+### 8.3 Content Moderation
 
+- Detects and filters harmful content:
+   - Hate and harassment
+   - Self-inflicted harm
+   - Ideological harm
+   - Exploitation
+
+- Can be applied to user prompts, generated responses, or both
+
+## 9. Default Resource Limits
+
+# Resource Limits
+
+| Resource                        | Default Limit |
+|---------------------------------|---------------|
+| Knowledge Bases per Compartment | 5             |
+| Data Sources per Knowledge Base | 10            |
+| Agents per Compartment          | 5             |
+| Endpoints per Agent             | 5             |
 
 
 
