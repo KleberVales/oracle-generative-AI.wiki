@@ -717,8 +717,154 @@ These concepts are critical for the OCI Generative AI certification, especially 
 
 
 # Prompt Engineering 
+
+## 1. What Is a Prompt?
+
+A prompt is:
+- The input text provided to a Large Language Model (LLM)
+- The starting point the model uses to generate the next words or tokens
+
+**Example:**
+If you input "Four score and seven years ago, our...", the LLM continues the rest of Lincoln's Gettysburg Address because it predicts the most likely continuation.
+
+## 2. What Is Prompt Engineering?
+
+Prompt Engineering is:
+- The process of iteratively refining prompts to obtain specific styles, behaviors, or outputs from an LLM
+- Essential because foundational LLMs are trained to predict the next word, not to naturally follow instructions
+- Before instruction-tuned models existed, one had to craft prompts whose natural continuation was the desired answer
+
+## 3. Why Instruction-Tuned Models Follow Instructions
+
+- **Base LLMs (completion models)** cannot reliably follow instructions
+- **Modern instruction-following models** exist because of fine-tuning, especially through:
+  - **Reinforcement Learning from Human Feedback (RLHF)**
+  - RLHF aligns LLM behavior with human expectations
+
+**Process:**
+- Human annotators write prompts and compare outputs
+- Feedback is used to train a reward model
+- The LLM is further trained to prefer outputs humans consider better
+
+**Example: LLaMA 2**
+- **Base model:** trained on 2 trillion tokens
+- **LLaMA 2 Chat:** additionally fine-tuned on:
+  - ~28k prompt–response pairs
+  - +1.4M meta examples
+  - +7 smaller datasets
+  - Uses RLHF to enable instruction following
+
+## 4. In-Context Learning (ICL)
+
+In-Context Learning means:
+- Providing instructions + demonstrations inside the prompt
+- The model parameters do not change — learning happens within the prompt only
+- This is the foundation of few-shot prompting
+
+## 5. Few-Shot vs. Zero-Shot Prompting
+
+### Zero-Shot Prompting
+- You give only the task instruction
+- **Example:** "Translate English to French: cheese →"
+
+### Few-Shot Prompting
+- You provide K examples (K-shot)
+- **Example (3-shot):**
+
+```yaml
+
+Translate English to French:
+sea → mer
+book → livre
+dog → chien
+cheese →
+
+```
+
+- **Few-shot prompting is generally better than zero-shot**
+
+## 6. Importance of Prompt Format
+
+- Instruction-tuned models expect specific formats
+- If you do not follow the expected format → results degrade
+
+**Example: LLaMA 2 Prompt Format**
+
+```yaml
+
+<s>[INST] <<SYS>>
+You are a helpful AI assistant.
+<</SYS>>
+
+How do I bake a cake?
+[/INST]
+
+```
+
+
+- **System prompts** set global behavior
+- **Instruction tags** define boundaries
+- **Dialogue states** must follow the expected structure
+- **Incorrect formatting → suboptimal responses**
+
+## 7. Using System Prompts
+
+System prompts allow you to:
+- Guide model personality
+- Add domain context
+- Control style and behavior
+
+**Example:**
+
+```yaml
+
+<<SYS>>
+You are an expert cloud architect specializing in OCI.
+<</SYS>>
+
+```
+
+
+## 8. Advanced Prompting Strategies
+
+### 8.1 Chain-of-Thought Prompting (CoT)
+- You provide examples that show step-by-step reasoning
+- Helps models solve more complex tasks
+
+**Example:**
+
+```yaml
+
+Q: If there are 3 cars and each has 4 wheels, how many wheels?
+A: Each car has 4 wheels, so 3×4 = 12. The answer is 12.
+
+```
+
+
+- A 2022 research paper showed CoT dramatically improves reasoning abilities
+
+### 8.2 Zero-Shot Chain-of-Thought
+- No examples needed
+- You include a cue such as: "Let's think step by step"
+- The model then performs its own reasoning steps
+
+## 9. Summary
+
+- Prompts are the main interface to LLMs
+- Prompt engineering is crucial to obtain high-quality results
+- Instruction-tuned models (fine-tuned with RLHF) handle prompts reliably
+- Few-shot examples significantly improve performance
+- Many LLMs require strict prompt formatting to work properly
+- Advanced techniques like Chain-of-Thought enhance reasoning for complex tasks
+
+
+
 # Customize LLMs with your data
+
 # Fine Tuning and Inference in OCI Generative AI
+
 # Dedicated AI Cluster Sizing and Pricing 
+
 # Fine-tuning configuration
+
 # OCI Generative AI Security
