@@ -355,6 +355,8 @@ vector_store = OracleVS.from_documents(
     distance_strategy="cosine"
 )
 
+```
+
 
 
 # Retrieval and Generation
