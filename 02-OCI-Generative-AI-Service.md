@@ -1330,7 +1330,106 @@ So Bob spends around **$6,000 per month**.
 - Real pricing depends on the published unit price at the time
 
 
-
 # Fine-tuning configuration
+
+This lesson explains the fine-tuning methods, hyperparameters, and evaluation metrics used in OCI Generative AI.
+
+## 1. Fine-Tuning Methods
+
+OCI provides two Parameter Efficient Fine-Tuning (PEFT) methods:
+
+### 1.1 T-Few
+- Adds small helper layers to the model
+- Adjusts only a few components instead of the whole model
+- Useful for efficient fine-tuning with limited compute
+
+**Analogy:** T-Few adds helper parts to the machine, tweaking specific behaviors without altering the entire machine.
+
+### 1.2 LoRA (Low Rank Adaptation)
+- Injects low-rank matrices into the model to adapt behavior
+- Keeps the original model weights frozen
+- Efficient and widely used in the industry
+
+**Analogy:** LoRA adds special gears to the machine, allowing adjustments while main components remain unchanged.
+
+## 2. Understanding Fine-Tuning Hyperparameters
+
+These parameters affect how the model learns during fine-tuning. Values may change depending on the model and documentation updates.
+
+### 2.1 Total Training Epochs
+- Number of times the model studies the entire dataset
+- **Analogy:** How many times the machine reviews the task instructions
+
+### 2.2 Training Batch Size
+- How many training examples are processed at once
+- **Analogy:** How many parts of the task the machine studies together
+
+### 2.3 Learning Rate
+- Controls how quickly the model adjusts its internal parameters
+- **Higher:** Fast but unstable learning
+- **Lower:** Slow but precise learning
+- **Analogy:** The speed at which the machine turns its adjustment knobs
+
+### 2.4 Early Stopping Threshold
+- Minimum level of improvement required to continue training
+- **Analogy:** The standard for deciding if the machine is learning enough
+
+### 2.5 Early Stopping Patience
+- How long training should continue without improvement before stopping
+- **Analogy:** How long the machine waits before deciding it isn't improving
+
+### 2.6 Log Model Metrics Interval (steps)
+- Frequency of recording training metrics
+- **Analogy:** How often the machine checks and logs its progress
+
+## 3. Evaluating Fine-Tuning Results
+
+Two main metrics are used to evaluate fine-tuned models: **Accuracy** and **Loss**.
+
+### 3.1 Accuracy
+- Measures how many generated tokens match the annotated (correct) tokens
+
+**What are annotated tokens?**
+- Manually labeled or validated correct outputs
+- Example: the expected summary in a summarization dataset
+
+**Accuracy Example**
+- **Ground truth:** "the cat sat on the mat"
+- **Model prediction:** "the cat slept on the rug"
+- **Matching tokens:** 4
+- **Incorrect tokens:** 2
+- **Accuracy = 4 / 6 = 67%**
+
+**Accuracy Limitation**
+- Even if the model produces a correct meaning using different wording, accuracy may still be low
+
+### 3.2 Loss
+- Measures how wrong the model's predictions are, based on probability differences
+
+**Key Points**
+- Lower loss = better model performance
+- Loss captures context and meaning, not only exact matches
+- **Preferred metric for generative models**
+
+**Loss Example 1 — Low Loss**
+- **Prediction:** "the cat slept on the rug"
+- → Words differ but maintain similar meaning
+- → Loss is low because mistakes are minor and context remains aligned
+
+**Loss Example 2 — High Loss**
+- **Prediction:** "the airplane flew at midnight"
+- → Completely irrelevant output
+- → Loss is very high
+
+**Why loss is preferred**
+- Generative AI does not always have a single correct answer; context and coherence matter more than identical wording
+
+## 4. Summary of the Lesson
+
+- OCI supports **T-Few** and **LoRA** for PEFT-based fine-tuning
+- **Hyperparameters** like learning rate, batch size, and early stopping control the training process
+- **Accuracy** counts how many tokens match exactly
+- **Loss** measures how wrong predictions are and is the preferred metric for generative models
+- Fine-tuning evaluation should focus more on **loss trends** and **contextual correctness** rather than strict token matching
 
 # OCI Generative AI Security
