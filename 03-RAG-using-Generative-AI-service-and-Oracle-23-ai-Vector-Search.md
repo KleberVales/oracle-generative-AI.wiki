@@ -1,7 +1,5 @@
 # OCI Generative AI Integrations
 
-# OCI Generative AI – Integrations with LangChain and Oracle 23ai
-
 This lesson explains how OCI Generative AI integrates with open-source frameworks, especially LangChain and Oracle 23ai, allowing developers to build complete LLM-powered applications.
 
 ## 1. Overview of Integrations
