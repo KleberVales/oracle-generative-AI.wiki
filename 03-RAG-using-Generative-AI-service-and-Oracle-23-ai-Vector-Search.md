@@ -268,6 +268,95 @@ chunks = splitter.split_text(text)
 
 # Embed and Store Documents
 
+## 📖 Introduction
+After loading and splitting documents into chunks, the next step in the RAG pipeline is to **embed** these chunks and store them for retrieval.  
+Embeddings allow machines to understand semantic similarity between words, sentences, or documents.
+
+---
+
+## 🧩 What Are Embeddings?
+- **Definition:** Embeddings are numerical representations of text that capture semantic meaning.
+- **Example:**
+  - Groups: *animals, fruits, places*.
+  - Word: *tiger* → semantically closer to *animals* group.
+- **Properties:**
+  - Similar words/sentences/documents → embeddings are close in multidimensional space.
+  - Achieved by training embedding models.
+  - Can represent **words, sentences, paragraphs, or entire documents**.
+
+### Visualization
+- In 2D space, embeddings of semantically similar words cluster together.
+- Example: *Tiger* is closer to *lion* and *elephant* than to *apple* or *Paris*.
+
+---
+
+## ⚙️ Generating Embeddings
+- **Embedding Models:**
+  - Oracle 23ai supports embedding models **inside or outside the database**.
+  - External: third-party embedding models.
+  - Internal: import ONNX-format embedding models into Oracle 23ai.
+- **Process:**
+  - Chunks created during ingestion are passed to the embedding model.
+  - Embeddings are generated and prepared for storage.
+
+---
+
+## 💾 Storing Embeddings
+- Oracle 23ai introduced a **new data type: `VECTOR`**.
+- Embeddings can be stored in a database column of type `VECTOR`.
+- Storage uses standard SQL operations:
+  - `INSERT` or `UPDATE` statements with vector data type.
+- Embeddings are stored alongside metadata (e.g., ID, link, text).
+
+---
+
+## 🛠️ Example Workflow: Embedding and Storing Chunks
+### Steps
+1. **Database Connection**
+   - Use `username`, `password`, and `data source name` with Oracle DB connect method.
+2. **Convert Chunks to Documents**
+   - Iterate through chunks.
+   - Extract page number and text content.
+   - Create dictionary with `ID`, `link`, and `text`.
+   - Wrap into document objects with metadata and page content.
+3. **Create Embedding Model**
+   - Use OCI Generative AI service.
+   - Parameters: `model name`, `service endpoint`, `compartment name`, `authtype`.
+4. **Create Vector Store**
+   - Use `OracleVS` class and `from_documents` method.
+   - Inputs: list of documents, embedding model, DB connection, table name, distance strategy.
+
+### Pseudocode
+```python
+# Step 1: Connect to Database
+conn = OracleDB.connect(username="user", password="pwd", dsn="datasource")
+
+# Step 2: Convert Chunks to Documents
+docs = []
+for chunk in chunks:
+    doc_dict = {"id": chunk.id, "link": chunk.link, "text": chunk.text}
+    doc = chunks_to_docs(doc_dict)
+    docs.append(doc)
+
+# Step 3: Create Embedding Model
+embedding_model = OCIGenAIEmbedding(
+    model_name="embedding-model",
+    endpoint="service-endpoint",
+    compartment="compartment-name",
+    authtype="auth-type"
+)
+
+# Step 4: Create Vector Store
+vector_store = OracleVS.from_documents(
+    docs,
+    embedding_model,
+    connection=conn,
+    table_name="embeddings_table",
+    distance_strategy="cosine"
+)
+
+
+
 # Retrieval and Generation
 
 # Conversational RAG
