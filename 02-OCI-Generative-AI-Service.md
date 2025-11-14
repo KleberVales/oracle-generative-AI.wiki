@@ -531,14 +531,191 @@ This demonstrates **aspect-based sentiment analysis**.
 - Llama 3.1 models provide **enterprise-grade performance** with massive parameter sizes.
 
 
-
-
-
-
-
-# Demo Generative AI Inference API
-# Demo Config setup for Generative AI Inference API
 # Embedding Models
+
+This page summarizes the concepts and embedding models presented in the OCI Generative AI lesson. It is designed to help with certification preparation and practical understanding.
+
+## 1. What Are Embeddings?
+
+- **Embeddings are numerical vector representations of text**
+- Text can be:
+  - A word
+  - A phrase
+  - A sentence
+  - A paragraph
+  - An entire document
+- **Embeddings enable computers to understand relationships between pieces of text through numbers**
+
+## 2. How Encoders Create Embeddings
+
+Encoders in LLM architectures:
+- Receive text tokens
+- Convert them into vectors (embeddings)
+- Produce:
+  - A vector for each token
+  - A vector for the entire sentence
+- This is foundational for sequence-to-sequence (seq2seq) tasks such as translation
+
+## 3. Embeddings in Translation (Encoder–Decoder Overview)
+
+**Example:** Translating English → Hebrew
+- The encoder transforms English tokens into embeddings
+- The decoder receives the embeddings and generates translated text token by token
+- Embeddings serve as the internal "language" that models use to understand relationships and meaning
+
+## 4. Word Embeddings and Semantic Properties
+
+- Word embeddings capture properties of words
+- **Example:** Mapping words like kitten, cat, puppy, dog, lion, elephant using attributes such as:
+  - Age
+  - Size
+- Actual embeddings use many dimensions, not just two
+- A word like "puppy" may map to dozens or hundreds of numeric values (vector dimensions)
+
+## 5. Numerical Similarity
+
+Because embeddings are numeric vectors, we can measure similarity using:
+- **Cosine Similarity**
+- **Dot Product Similarity**
+
+**Key concept:**
+- Numerically similar embeddings are semantically similar
+- This allows grouping text by meaning, not by exact matching
+
+## 6. Clustering Example
+
+Embeddings naturally form clusters such as:
+- Animals
+- Fruits
+- Cities
+
+**Example:**
+- "Puppy" is closer numerically to "dog" than to "New York" or "strawberry"
+- If a new word like tiger appears, its embedding will land near the animal cluster, especially near cats
+
+## 7. Sentence Embeddings
+
+- Sentence embeddings map entire sentences into vectors
+- **Similar sentences → similar vectors**
+- **Different sentences → different vectors**
+
+**Example:**
+- "Canine companions say" is closer to "woof" (dogs)
+- "Feline friends say" is closer to "meow"
+
+Embeddings let us compare:
+- Words ↔ sentences
+- Sentences ↔ paragraphs
+- Any text ↔ any text
+
+## 8. Why Are Embeddings Useful?
+
+**Main use cases:**
+- Translation (seq2seq)
+- Semantic search
+- Text classification
+- Text clustering
+- **Retrieval-Augmented Generation (RAG)** — the most important
+
+## 9. Embeddings in RAG (Retrieval-Augmented Generation)
+
+**RAG solves a major LLM limitation:**
+- LLMs cannot access private organizational data by default
+
+**RAG workflow:**
+- Break documents into chunks
+- Create embeddings for each chunk
+- Store them in a vector database
+- A user query is also converted into an embedding
+- The vector DB finds the most similar content using nearest-neighbor search
+- Relevant content is inserted into the prompt
+- The LLM answers using:
+   - Retrieved private data
+   - Its existing knowledge
+
+**Good embeddings = good retrieval = good RAG performance**
+
+## 10. Embedding Models Available in OCI Generative AI
+
+OCI uses Cohere embedding models.
+
+### cohere.embed-english
+- Converts English text into embeddings
+- 1,024-dimensional vectors
+- Supports up to 512 tokens per input
+
+### cohere.embed-english-lite
+- Smaller, faster English model
+- 384-dimensional vectors
+- Still supports 512 tokens per input
+
+### cohere.embed-multilingual
+- Supports 100+ languages
+- **Use cases:**
+  - Semantic search
+  - Cross-language search (French query → English documents)
+  - Classification
+  - Clustering
+- 1,024-dimensional vectors
+- Max 512 tokens
+
+## 11. Next-Generation Model: Cohere Embed v3
+
+**Key improvements:**
+- Better quality scoring
+- Better topic matching
+- Ranks highest-quality documents first
+- Major improvements for RAG retrieval
+- Recommended whenever possible
+
+**Dimensions:**
+- Standard v3: 1,024-dim vectors
+- v3-lite: 384-dim vectors (smaller/faster variant)
+- Max input per embedding: 512 tokens
+
+## 12. Previous-Generation Models
+
+- OCI also still supports older Cohere models
+- 1,024-dimensional embeddings
+- 512-token limit per input
+
+## 13. Input Size Limits
+
+When using the Embeddings API in OCI:
+- **Max 96 inputs per request**
+- **Each input must be < 512 tokens**
+- You can embed:
+  - Single sentences
+  - Multiple paragraphs
+  - Files with multiple lines
+
+## ✅ Summary
+
+This lesson covered:
+
+- What embeddings are
+- How encoders create vector representations
+- Semantic and numerical similarity
+- Word and sentence embeddings
+- Clustering and meaning relationships
+- How embeddings power RAG systems
+
+**Embedding models available in OCI Generative AI:**
+- English
+- English-lite
+- Multilingual
+- Embed v3
+- Light models
+- Older-generation models
+- Dimensionality and token limits
+
+These concepts are critical for the OCI Generative AI certification, especially in sections related to:
+- RAG
+- Semantic search
+- Embedding architecture
+- Embedding model capabilities
+
+
 # Prompt Engineering 
 # Customize LLMs with your data
 # Fine Tuning and Inference in OCI Generative AI
