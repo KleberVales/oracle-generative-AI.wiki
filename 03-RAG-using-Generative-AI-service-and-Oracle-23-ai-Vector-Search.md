@@ -208,6 +208,64 @@ This architecture ensures LLMs remain **current, balanced, and scalable**.
 
 # Process Documents
 
+## 📖 Introduction
+In the RAG pipeline, the **Ingestion phase** is the first step.  
+It involves loading documents, splitting them into smaller chunks, and preparing them for retrieval and generation.
+
+---
+
+## 📂 Loading Documents
+- Documents can come from **various sources** and formats:
+  - PDF, CSV, HTML, JSON, and many others.
+- Most LLM frameworks (e.g., **LangChain**) provide **loader classes**:
+  - Load a single document.
+  - Load all documents in a directory.
+
+---
+
+## ✂️ Splitting Documents into Chunks
+Splitting documents into smaller pieces (chunks) is essential for fitting into the LLM’s context window.
+
+### Key Considerations
+1. **Chunk Size**
+   - Limited by the **context window** of the LLM.
+   - Small chunks → fit easily but may lose semantic meaning.
+   - Large chunks → more semantic detail but risk exceeding context limits.
+
+2. **Chunk Overlap**
+   - Include part of the preceding chunk in the next chunk.
+   - Ensures **continuity of context** across chunks.
+
+3. **Semantic Meaning**
+   - Text splitters aim to preserve semantic structure:
+     - Prefer splitting by **paragraphs**, then **sentences**, then **words**.
+   - Goal: create chunks that are both **size-appropriate** and **semantically rich**.
+
+---
+
+## 🛠️ Example: Loading and Splitting a PDF
+### Steps
+1. Use a **PDF reader class** to read the document.
+2. Extract text from all pages → store in a `text` variable.
+3. Create a **Text Splitter object**:
+   - Pass in `chunk_size` and `chunk_overlap` parameters.
+4. Call the `split_text` method on the text splitter to generate chunks.
+
+### Pseudocode
+```python
+# Step 1: Load PDF
+reader = PDFReader("document.pdf")
+text = reader.read_all_pages()
+
+# Step 2: Create Text Splitter
+splitter = TextSplitter(chunk_size=500, chunk_overlap=50)
+
+# Step 3: Split Text into Chunks
+chunks = splitter.split_text(text)
+
+
+
+
 # Embed and Store Documents
 
 # Retrieval and Generation
