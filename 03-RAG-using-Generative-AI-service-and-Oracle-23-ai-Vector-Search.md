@@ -344,18 +344,32 @@ Embeddings allow machines to understand semantic similarity between words, sente
    - Inputs: list of documents, embedding model, DB connection, table name, distance strategy.
 
 ## Pseudocode
-```python
+
+python
 ### Step 1: Connect to Database
+
+```py
+
 conn = OracleDB.connect(username="user", password="pwd", dsn="datasource")
 
+```
+
 ### Step 2: Convert Chunks to Documents
+
+```py
+
 docs = []
 for chunk in chunks:
     doc_dict = {"id": chunk.id, "link": chunk.link, "text": chunk.text}
     doc = chunks_to_docs(doc_dict)
     docs.append(doc)
 
+``
+
 ### Step 3: Create Embedding Model
+
+```py
+
 embedding_model = OCIGenAIEmbedding(
     model_name="embedding-model",
     endpoint="service-endpoint",
@@ -363,7 +377,11 @@ embedding_model = OCIGenAIEmbedding(
     authtype="auth-type"
 )
 
+```
+
 ### Step 4: Create Vector Store
+
+```py
 vector_store = OracleVS.from_documents(
     docs,
     embedding_model,
