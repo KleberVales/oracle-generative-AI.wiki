@@ -334,18 +334,18 @@ Used to **reduce repetition** and make responses more **natural**.
 
 # Demo Chat Models
 
-## 📘 Overview
+## 1. 📘 Overview
 This demo shows how to explore and use **chat models** within the **OCI Generative AI Service** using the Oracle Cloud Console. It includes navigating the console, interacting with models, modifying parameters, and using chat models for multiple use cases such as **chat**, **data extraction**, **text generation**, and **text classification**.
 
 ---
 
-## 🖥️ Accessing the Generative AI Service in OCI
+## 2. 🖥️ Accessing the Generative AI Service in OCI
 
-1. Log in to Oracle Cloud Console.  
-2. Select the region (example: *Germany Central – Frankfurt*).  
-3. Open the **Navigation Menu (burger icon)**.  
-4. Go to **Analytics & AI → Generative AI**.  
-5. On the landing page, you will see:
+- Log in to Oracle Cloud Console.  
+- Select the region (example: *Germany Central – Frankfurt*).  
+- Open the **Navigation Menu (burger icon)**.  
+- Go to **Analytics & AI → Generative AI**.  
+- On the landing page, you will see:
    - Playground  
    - Chat Models  
    - Dedicated AI Clusters  
@@ -354,7 +354,7 @@ To explore chat models, click **Chat**.
 
 ---
 
-## 🤖 Chat Models Available in the Console
+## 3. 🤖 Chat Models Available in the Console
 
 Once inside the playground, you can select from:
 
@@ -368,7 +368,7 @@ Each model includes a **“View more details”** option showing capabilities, t
 
 ---
 
-## 💬 Use Case 1: Chat Interaction
+## 4. 💬 Use Case 1: Chat Interaction
 
 You can start chatting directly with the selected model.
 
@@ -397,7 +397,7 @@ This demonstrates standard chat capabilities, contextual understanding, and iter
 
 ---
 
-## 🎛️ Modifying Parameters (Temperature, Preamble, etc.)
+## 5. 🎛️ Modifying Parameters (Temperature, Preamble, etc.)
 
 The playground allows you to change model behavior:
 
@@ -430,7 +430,7 @@ Together, these adjust **randomness**, **style**, and **repetition control**.
 
 ---
 
-## 📄 Use Case 2: Data Extraction
+## 6. 📄 Use Case 2: Data Extraction
 
 You can use chat models to extract structured information from text.
 
@@ -456,7 +456,7 @@ The model returns a list of **entities**, **themes**, and **keywords**.
 
 ---
 
-## ✍️ Use Case 3: Text Generation
+## 7. ✍️ Use Case 3: Text Generation
 
 You can generate creative or structured text, such as:
 
@@ -479,7 +479,7 @@ Results change depending on **temperature**, **preamble**, and **top-k/p** setti
 
 ---
 
-## 🏷️ Use Case 4: Text Classification
+## 8. 🏷️ Use Case 4: Text Classification
 
 Models can classify text according to categories such as **sentiment**, **topic**, or **intent**.
 
@@ -504,7 +504,7 @@ This demonstrates **aspect-based sentiment analysis**.
 
 ---
 
-## 🧩 Summary of Demonstrated Chat Model Capabilities
+## 9. 🧩 Summary of Demonstrated Chat Model Capabilities
 
 | Capability | Description |
 |------------|-------------|
@@ -518,7 +518,7 @@ This demonstrates **aspect-based sentiment analysis**.
 
 ---
 
-## ✅ Key Takeaways
+## 10. ✅ Key Takeaways
 
 - OCI Generative AI provides a **powerful playground** to experiment with chat models.
 - You can **modify parameters** to influence output quality and behavior.
