@@ -251,30 +251,47 @@ Splitting documents into smaller pieces (chunks) is essential for fitting into t
    - Pass in `chunk_size` and `chunk_overlap` parameters.
 4. Call the `split_text` method on the text splitter to generate chunks.
 
-### Pseudocode
-```python
-# Step 1: Load PDF
+## Pseudocode
+
+### python
+
+#### Step 1: Load PDF
+
+```py
+
 reader = PDFReader("document.pdf")
 text = reader.read_all_pages()
 
-# Step 2: Create Text Splitter
+```
+
+#### Step 2: Create Text Splitter
+
+```py
+
 splitter = TextSplitter(chunk_size=500, chunk_overlap=50)
 
-# Step 3: Split Text into Chunks
+```
+
+#### Step 3: Split Text into Chunks
+
+```py
+
 chunks = splitter.split_text(text)
 
+```
 
 
 
-# Embed and Store Documents
 
-## 📖 Introduction
+## Embed and Store Documents
+
+### 📖 Introduction
 After loading and splitting documents into chunks, the next step in the RAG pipeline is to **embed** these chunks and store them for retrieval.  
 Embeddings allow machines to understand semantic similarity between words, sentences, or documents.
 
 ---
 
-## 🧩 What Are Embeddings?
+### 🧩 What Are Embeddings?
 - **Definition:** Embeddings are numerical representations of text that capture semantic meaning.
 - **Example:**
   - Groups: *animals, fruits, places*.
@@ -284,13 +301,13 @@ Embeddings allow machines to understand semantic similarity between words, sente
   - Achieved by training embedding models.
   - Can represent **words, sentences, paragraphs, or entire documents**.
 
-### Visualization
+#### Visualization
 - In 2D space, embeddings of semantically similar words cluster together.
 - Example: *Tiger* is closer to *lion* and *elephant* than to *apple* or *Paris*.
 
 ---
 
-## ⚙️ Generating Embeddings
+### ⚙️ Generating Embeddings
 - **Embedding Models:**
   - Oracle 23ai supports embedding models **inside or outside the database**.
   - External: third-party embedding models.
@@ -301,7 +318,7 @@ Embeddings allow machines to understand semantic similarity between words, sente
 
 ---
 
-## 💾 Storing Embeddings
+### 💾 Storing Embeddings
 - Oracle 23ai introduced a **new data type: `VECTOR`**.
 - Embeddings can be stored in a database column of type `VECTOR`.
 - Storage uses standard SQL operations:
@@ -326,19 +343,19 @@ Embeddings allow machines to understand semantic similarity between words, sente
    - Use `OracleVS` class and `from_documents` method.
    - Inputs: list of documents, embedding model, DB connection, table name, distance strategy.
 
-### Pseudocode
+## Pseudocode
 ```python
-# Step 1: Connect to Database
+### Step 1: Connect to Database
 conn = OracleDB.connect(username="user", password="pwd", dsn="datasource")
 
-# Step 2: Convert Chunks to Documents
+### Step 2: Convert Chunks to Documents
 docs = []
 for chunk in chunks:
     doc_dict = {"id": chunk.id, "link": chunk.link, "text": chunk.text}
     doc = chunks_to_docs(doc_dict)
     docs.append(doc)
 
-# Step 3: Create Embedding Model
+### Step 3: Create Embedding Model
 embedding_model = OCIGenAIEmbedding(
     model_name="embedding-model",
     endpoint="service-endpoint",
@@ -346,7 +363,7 @@ embedding_model = OCIGenAIEmbedding(
     authtype="auth-type"
 )
 
-# Step 4: Create Vector Store
+### Step 4: Create Vector Store
 vector_store = OracleVS.from_documents(
     docs,
     embedding_model,
