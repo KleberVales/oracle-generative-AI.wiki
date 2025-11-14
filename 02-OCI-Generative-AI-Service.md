@@ -1168,8 +1168,6 @@ OCI reduces cost using:
 
 # Dedicated AI Cluster Sizing and Pricing 
 
-# OCI Generative AI – Dedicated AI Clusters, Sizing, and Pricing
-
 This lesson explains the cluster unit types, how to size clusters, and how pricing works in the OCI Generative AI Service.
 
 ## 1. Cluster Unit Types
