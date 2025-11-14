@@ -157,8 +157,6 @@ These integrations make it easier to build robust, context-aware, and scalable A
 
 # Retrieval Augmented Generation
 
-# Retrieval Augmented Generation (RAG)
-
 ## 📖 Introduction
 - Traditional language models (LLMs) generate responses based solely on their training data.
 - This data can become outdated, leading to less relevant answers.
