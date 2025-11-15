@@ -189,7 +189,7 @@ CREATE FUNCTION retrieval_func_ai(
 
 ## 9. Default Resource Limits
 
-# Resource Limits
+### Resource Limits
 
 | Resource                        | Default Limit |
 |---------------------------------|---------------|
