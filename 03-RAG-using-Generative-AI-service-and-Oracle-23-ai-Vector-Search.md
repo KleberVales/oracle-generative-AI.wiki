@@ -283,15 +283,15 @@ chunks = splitter.split_text(text)
 
 
 
-## Embed and Store Documents
+# Embed and Store Documents
 
-### 📖 Introduction
+## 📖 Introduction
 After loading and splitting documents into chunks, the next step in the RAG pipeline is to **embed** these chunks and store them for retrieval.  
 Embeddings allow machines to understand semantic similarity between words, sentences, or documents.
 
 ---
 
-### 🧩 What Are Embeddings?
+## 🧩 What Are Embeddings?
 - **Definition:** Embeddings are numerical representations of text that capture semantic meaning.
 - **Example:**
   - Groups: *animals, fruits, places*.
@@ -301,13 +301,13 @@ Embeddings allow machines to understand semantic similarity between words, sente
   - Achieved by training embedding models.
   - Can represent **words, sentences, paragraphs, or entire documents**.
 
-#### Visualization
+### Visualization
 - In 2D space, embeddings of semantically similar words cluster together.
 - Example: *Tiger* is closer to *lion* and *elephant* than to *apple* or *Paris*.
 
 ---
 
-### ⚙️ Generating Embeddings
+## ⚙️ Generating Embeddings
 - **Embedding Models:**
   - Oracle 23ai supports embedding models **inside or outside the database**.
   - External: third-party embedding models.
@@ -318,7 +318,7 @@ Embeddings allow machines to understand semantic similarity between words, sente
 
 ---
 
-### 💾 Storing Embeddings
+## 💾 Storing Embeddings
 - Oracle 23ai introduced a **new data type: `VECTOR`**.
 - Embeddings can be stored in a database column of type `VECTOR`.
 - Storage uses standard SQL operations:
