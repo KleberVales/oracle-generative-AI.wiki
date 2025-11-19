@@ -1,6 +1,6 @@
 # Oracle Generative AI Agent
 
-## 1. Service Overview and Architecture
+## 1. Architecture
 
 ### 1.1 What is the Generative AI Agents Service?
 
