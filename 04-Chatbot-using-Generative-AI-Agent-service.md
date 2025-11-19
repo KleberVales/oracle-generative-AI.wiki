@@ -87,11 +87,11 @@ OCI Generative AI Agents offer three primary data source options:
 
 - **Knowledge Base Creation:**
 
-- Choose Data Store Type (Object Storage or Oracle AI Vector Search).
+   - Choose Data Store Type (Object Storage or Oracle AI Vector Search).
 
-- For Object Storage: Specify bucket, enable hybrid search (optional), and start the ingestion job.
+   - For Object Storage: Specify bucket, enable hybrid search (optional), and start the ingestion job.
 
-- For Oracle 23ai: Set up DB connection and provide the vector search function (retrieval_func_ai).
+   - For Oracle 23ai: Set up DB connection and provide the vector search function (retrieval_func_ai).
 
 - **Agent Configuration:** Provide agent name, welcome message, RAG generation instructions (optional), and select the Knowledge Base created in the previous step.
 
