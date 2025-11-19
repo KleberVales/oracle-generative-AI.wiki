@@ -23,7 +23,7 @@ LLM Core Operations | The heart of the system, performing four key actions: Reas
 External Knowledge Integration | Accesses databases/document repositories (RAG capability) to enrich responses with accurate, up-to-date data.
 Feedback Loop | The agent's output feeds back into its short-term memory, enabling improved responses in ongoing interactions.
 
-## 2. Core Concepts and Terminology
+## 2. Core Concepts 
 
 ### 2.1 Agent and Model
 
@@ -47,7 +47,7 @@ The agent accesses external data through a three-level structure:
 
 - Knowledge Base: The vector storage system that ingests and organizes data for efficient retrieval by the agent.
 
-## 3. Data Source Options and Guidelines
+## 3. Data Source 
 
 OCI Generative AI Agents offer three primary data source options:
 
@@ -83,7 +83,7 @@ OCI Generative AI Agents offer three primary data source options:
 
 - Embedding Model Consistency: The embedding model used by the Agent for the query (e.g., Cohere embed multilingual v3) MUST match the model used to generate the text_vec embeddings stored in the database.
 
-## 4. Agent Creation and Management Workflow
+## 4. Agent Creation 
 
 - **Knowledge Base Creation:**
 
