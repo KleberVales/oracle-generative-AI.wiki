@@ -1,8 +1,8 @@
 # Oracle Generative AI Agent
 
-## 1. Architecture
+## 1. What is the Generative AI Agents Service?
 
-### 1.1 What is the Generative AI Agents Service?
+### 1.1 Definition
 
 - A fully managed service that combines LLMs with an intelligent retrieval system.
 
