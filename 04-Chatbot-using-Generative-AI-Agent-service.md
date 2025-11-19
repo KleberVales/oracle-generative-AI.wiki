@@ -109,6 +109,17 @@ Trace Functionality | Tracks and displays the chat history (prompts + responses)
 Citation System | Provides source details (title, document ID, page numbers) for responses, enhancing trust and accountability (groundedness).
 Content Moderation | Detects and filters harmful content (e.g., hate, exploitation) from user prompts, generated responses, or both.
 
+### Default Resource Limits (Per Compartment)
+
+Resource | Default Limit
+-- | --
+Knowledge Bases | 5
+Data Sources per Knowledge Base | 10
+Agents | 5
+Endpoints per Agent | 5
+
+
+
 
 # Chatbot Demo using Object store
 # Chatbot Demo using Oracle 23 ai
