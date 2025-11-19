@@ -85,7 +85,7 @@ OCI Generative AI Agents offer three primary data source options:
 
 ## 4. Agent Creation and Management Workflow
 
-### Knowledge Base Creation:
+### 4.1 Knowledge Base Creation:
 
 - Choose Data Store Type (Object Storage or Oracle AI Vector Search).
 
@@ -93,15 +93,21 @@ OCI Generative AI Agents offer three primary data source options:
 
 - For Oracle 23ai: Set up DB connection and provide the vector search function (retrieval_func_ai).
 
-### Agent Configuration: Provide agent name, welcome message, RAG generation instructions (optional), and select the Knowledge Base created in the previous step.
+### 4.2 Agent Configuration: Provide agent name, welcome message, RAG generation instructions (optional), and select the Knowledge Base created in the previous step.
 
-### Endpoint Creation: Create the Agent Endpoint (specific access point) for external communication. Configure Session, Moderation, Trace, and Citation settings.
+### 4.3 Endpoint Creation: Create the Agent Endpoint (specific access point) for external communication. Configure Session, Moderation, Trace, and Citation settings.
 
-### Chat/Interaction: Interact with the agent using the Agent Endpoint.
+### 4.4 Chat/Interaction: Interact with the agent using the Agent Endpoint.
 
 ## 5. Session and Management Features
 
-
+Feature | Function/Purpose
+-- | --
+Session | Represents the interactive conversation, maintaining context throughout the exchange.
+Agent Endpoint | Specific access point for the agent to communicate with external systems or services.
+Trace Functionality | Tracks and displays the chat history (prompts + responses) for monitoring and transparency.
+Citation System | Provides source details (title, document ID, page numbers) for responses, enhancing trust and accountability (groundedness).
+Content Moderation | Detects and filters harmful content (e.g., hate, exploitation) from user prompts, generated responses, or both.
 
 
 # Chatbot Demo using Object store
