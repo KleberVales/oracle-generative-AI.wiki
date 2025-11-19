@@ -85,7 +85,7 @@ OCI Generative AI Agents offer three primary data source options:
 
 ## 4. Agent Creation and Management Workflow
 
-### 4.1 Knowledge Base Creation:
+- **Knowledge Base Creation:**
 
 - Choose Data Store Type (Object Storage or Oracle AI Vector Search).
 
@@ -93,11 +93,11 @@ OCI Generative AI Agents offer three primary data source options:
 
 - For Oracle 23ai: Set up DB connection and provide the vector search function (retrieval_func_ai).
 
-### 4.2 Agent Configuration: Provide agent name, welcome message, RAG generation instructions (optional), and select the Knowledge Base created in the previous step.
+- **Agent Configuration:** Provide agent name, welcome message, RAG generation instructions (optional), and select the Knowledge Base created in the previous step.
 
-### 4.3 Endpoint Creation: Create the Agent Endpoint (specific access point) for external communication. Configure Session, Moderation, Trace, and Citation settings.
+- **Endpoint Creation:** Create the Agent Endpoint (specific access point) for external communication. Configure Session, Moderation, Trace, and Citation settings.
 
-### 4.4 Chat/Interaction: Interact with the agent using the Agent Endpoint.
+- **Chat/Interaction:** Interact with the agent using the Agent Endpoint.
 
 ## 5. Session and Management Features
 
