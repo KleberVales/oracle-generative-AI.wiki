@@ -5,9 +5,6 @@
 This module introduces **Large Language Models (LLMs)** and their core concepts.  
 It provides a **technical yet accessible** explanation of what LLMs are, how they work, and the main mechanisms behind them.
 
-> **Instructor:** Ari  
-> **Goal:** Provide a high-level yet technical understanding of LLMs for anyone, regardless of background.
-
 ---
 
 ## 2. 📝 What Is a Language Model?
